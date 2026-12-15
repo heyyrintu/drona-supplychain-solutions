@@ -266,3 +266,16 @@ footer :focus-visible, .approach :focus-visible { outline-color: var(--gold); }
 @media (max-width: 380px) {
   .site-header .brand { width: 150px; }
 }
+
+.contact-strip { position: relative; z-index: 2; margin-top: 16px; }
+.contact-strip > div { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 10px 28px; }
+.contact-strip a { color: var(--ink); font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
+.contact-strip a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.contact-strip span { color: var(--muted); font-weight: 400; margin-right: 6px; }
+.hero { padding-top: 170px; }
+.page-hero { padding-top: 160px; }
+@media (max-width: 600px) {
+  .contact-strip > div { align-items: flex-start; justify-content: flex-start; gap: 6px; }
+  .contact-strip a { display: block; width: 100%; font-size: 13px; }
+  .hero, .page-hero { margin-top: -140px; padding-top: 185px; }
+}
