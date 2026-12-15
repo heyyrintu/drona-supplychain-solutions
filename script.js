@@ -68,7 +68,10 @@ if (enquiryForm) {
     status.textContent = 'Sending your enquiry…';
 
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 20000);
+    const timeout = setTimeout(() => controller.abort(), 60000);
+    const confirmationNotice = setTimeout(() => {
+      status.textContent = 'Still waiting for delivery confirmation. Please keep this page open and avoid submitting again.';
+    }, 15000);
 
     try {
       const response = await fetch('https://formsubmit.co/ajax/info@dronasupplychainsolutions.com', {
@@ -115,10 +118,16 @@ if (enquiryForm) {
       status.textContent = 'Thank you. Your enquiry has been submitted to our team.';
       enquiryForm.reset();
     } catch (error) {
-      status.dataset.state = 'error';
-      status.textContent = 'We could not confirm your submission. Your details are still here. Please try again or call +91 87774 30172.';
+      if (error.name === 'AbortError' || error.name === 'TypeError') {
+        status.dataset.state = 'unconfirmed';
+        status.textContent = 'Delivery confirmation is delayed. Your enquiry may already have reached us. Please call +91 87774 30172 before submitting again.';
+      } else {
+        status.dataset.state = 'error';
+        status.textContent = 'The enquiry service did not accept your submission. Your details are still here. Please call +91 87774 30172.';
+      }
     } finally {
       clearTimeout(timeout);
+      clearTimeout(confirmationNotice);
       submitButton.disabled = false;
       submitButton.textContent = 'Send enquiry';
       enquiryForm.removeAttribute('aria-busy');

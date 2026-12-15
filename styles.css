@@ -284,3 +284,4 @@ footer :focus-visible, .approach :focus-visible { outline-color: var(--gold); }
 .form-status[data-state="success"] { color: #096846; font-weight: 600; }
 .form-status[data-state="error"] { color: #9a3424; font-weight: 600; }
 .enquiry-form .form-privacy { font-size: 13px; }
+.form-status[data-state="unconfirmed"] { color: #755118; font-weight: 600; }
