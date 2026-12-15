@@ -279,3 +279,8 @@ footer :focus-visible, .approach :focus-visible { outline-color: var(--gold); }
   .contact-strip a { display: block; width: 100%; font-size: 13px; }
   .hero, .page-hero { margin-top: -140px; padding-top: 185px; }
 }
+.form-trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.enquiry-form .button:disabled { opacity: .65; cursor: wait; }
+.form-status[data-state="success"] { color: #096846; font-weight: 600; }
+.form-status[data-state="error"] { color: #9a3424; font-weight: 600; }
+.enquiry-form .form-privacy { font-size: 13px; }
