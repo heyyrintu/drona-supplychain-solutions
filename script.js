@@ -30,7 +30,7 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
-matchMedia('(min-width: 961px)').addEventListener('change', () => setMenu(false));
+matchMedia('(min-width: 901px)').addEventListener('change', () => setMenu(false));
 
 document.querySelector('#year').textContent = new Date().getFullYear();
 document.documentElement.classList.add('js');
