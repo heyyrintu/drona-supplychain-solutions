@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://www.dronasupplychainsolutions.com/sitemap.xml
