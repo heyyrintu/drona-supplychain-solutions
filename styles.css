@@ -285,3 +285,18 @@ footer :focus-visible, .approach :focus-visible { outline-color: var(--gold); }
 .form-status[data-state="error"] { color: #9a3424; font-weight: 600; }
 .enquiry-form .form-privacy { font-size: 13px; }
 .form-status[data-state="unconfirmed"] { color: #755118; font-weight: 600; }
+
+/* Expanded service and development roadmap content. */
+.section-note { margin-block: 28px 20px; max-width: 780px; color: var(--muted); }
+.planning-intro { margin-top: 26px; max-width: 780px; color: #b4d0cc; }
+.roadmap-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; padding: 0; list-style: none; counter-reset: roadmap; margin-top: 42px; }
+.roadmap-list li { counter-increment: roadmap; border-top: 1px solid var(--line); padding-top: 22px; }
+.roadmap-list li::before { content: "0" counter(roadmap); display: block; color: var(--teal); font-weight: 650; margin-bottom: 18px; }
+.roadmap-list p { margin-top: 18px; color: var(--muted); }
+.service-card > .text-link { display: inline-block; margin-top: 22px; }
+@media (min-width: 901px) and (max-width: 1100px) {
+  .site-header .brand { width: 160px; }
+  .site-header nav > a:not(.button) { padding-inline: 7px; font-size: 13px; }
+  .site-header nav > .button { padding-inline: 16px; font-size: 13px; }
+}
+@media (max-width: 600px) { .roadmap-list { grid-template-columns: 1fr; } }
