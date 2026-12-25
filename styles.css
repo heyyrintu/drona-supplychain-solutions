@@ -300,3 +300,22 @@ footer :focus-visible, .approach :focus-visible { outline-color: var(--gold); }
   .site-header nav > .button { padding-inline: 16px; font-size: 13px; }
 }
 @media (max-width: 600px) { .roadmap-list { grid-template-columns: 1fr; } }
+
+/* TMS product concept */
+.tms-preview {background:#fff;border:1px solid #c9d9d7;border-radius:24px;padding:clamp(18px,4vw,40px);margin-bottom:64px;box-shadow:0 20px 55px -38px #062b2e55}
+.tms-preview-head {display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap}
+.tms-preview-head h2 {font-size:clamp(24px,3vw,38px);margin:6px 0 16px}
+.tms-preview-tag {background:#e9efed;border-radius:20px;padding:6px 12px;color:#35595c;font-size:13px}
+.tms-metrics {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0 24px}
+.tms-metrics>div {background:#f3f7f5;border:1px solid #d9e4e1;border-radius:12px;padding:15px}
+.tms-metrics span {display:block;font-size:14px;color:#35595c}
+.tms-metrics strong {font-size:32px;color:#062b2e}
+.tms-table-scroll {overflow-x:auto}
+.tms-table {width:100%;border-collapse:collapse;text-align:left;font-size:14px;white-space:nowrap}
+.tms-table th,.tms-table td {padding:14px 10px;border-bottom:1px solid #d9e4e1}
+.tms-table th {background:#f3f7f5}
+.tms-state {display:inline-block;border-radius:20px;padding:4px 10px;background:#e1ecee;color:#164f60}
+.tms-state.done {background:#dceee4;color:#175e40}
+.tms-state.alert {background:#fff0ce;color:#805800}
+.tms-note {font-size:13px;color:#35595c;margin-bottom:0}
+@media(max-width:600px){.tms-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.tms-preview{margin-bottom:32px}.tms-table th,.tms-table td{padding:10px 8px}}
