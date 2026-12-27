@@ -360,3 +360,33 @@ footer :focus-visible, .approach :focus-visible { outline-color: var(--gold); }
 .planner-result { margin-top:18px;padding:15px 17px;background:#edf6f0;border-left:3px solid var(--teal);font-size:14px; }
 @media(max-width:900px){ .network-story{grid-template-columns:1fr;} .network-story figure{min-height:0;height:280px;} .stack-strip,.process.four-step{grid-template-columns:1fr 1fr;} }
 @media(max-width:600px){ .planner-demo,.stack-strip,.process.four-step{grid-template-columns:1fr;} .network-story figure{height:220px;} .planner-output-header h3{font-size:23px;} }
+
+/* Editorial photography: illustrative scenes, not claimed facilities. */
+.photo-hero-layout,.photo-page-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.photo-hero-layout .hero-copy{text-align:left}
+.photo-hero-layout h1{font-size:clamp(44px,5.05vw,73px);margin-inline:0;letter-spacing:-.045em}
+.photo-hero-layout .hero-description{margin-inline:0;font-size:clamp(16px,1.4vw,19px)}
+.photo-hero-layout .actions,.photo-hero-layout .hero-topics,.photo-page-hero .actions{justify-content:flex-start}
+.photo-hero-layout .hero-topics{gap:8px 15px}
+.photo-hero-layout .hero-topics span+span{padding-left:15px}
+.editorial-photo{position:relative;overflow:hidden;border-radius:24px;background:#dce7df;aspect-ratio:3/2}
+.editorial-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.editorial-photo figcaption{position:absolute;bottom:10px;right:12px;background:#062b2ed9;color:#fff;padding:4px 10px;font-size:11px;line-height:1.45;border-radius:5px}
+.hero-photo{aspect-ratio:1.12;box-shadow:0 25px 50px -30px #062b2e99;border:1px solid #ffffffd9}
+.page-hero-photo{aspect-ratio:1.35;box-shadow:0 25px 50px -30px #062b2e99}
+.photo-page-hero h1{font-size:clamp(42px,5vw,70px)}
+.photo-page-copy>p:not(.eyebrow){color:var(--muted);font-size:clamp(16px,1.6vw,20px);margin-top:24px}
+.about .editorial-photo,.service-detail .editorial-photo{margin-top:26px}
+.service-feature .editorial-photo{border-radius:0;aspect-ratio:auto}
+.network-story .editorial-photo{border-radius:0;aspect-ratio:auto}
+@media(max-width:900px){
+.photo-hero-layout,.photo-page-hero{grid-template-columns:1fr;gap:28px;}
+.hero-photo,.page-hero-photo{aspect-ratio:16/9}
+.photo-hero-layout h1{font-size:clamp(44px,8vw,72px)}
+}
+@media(max-width:600px){
+.hero-photo,.page-hero-photo{aspect-ratio:4/3;border-radius:18px}
+.photo-hero-layout .hero-topics span+span{padding-left:0}
+.photo-hero-layout .hero-description{font-size:17px}
+.photo-page-hero h1{font-size:clamp(40px,10vw,62px)}
+}
