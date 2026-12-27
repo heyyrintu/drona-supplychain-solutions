@@ -390,3 +390,17 @@ footer :focus-visible, .approach :focus-visible { outline-color: var(--gold); }
 .photo-hero-layout .hero-description{font-size:17px}
 .photo-page-hero h1{font-size:clamp(40px,10vw,62px)}
 }
+
+/* Client references, specifically attributed to Drona Logitech. */
+.client-section{padding-block:56px;border-bottom:1px solid var(--line)}
+.client-section-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:26px}
+.client-section-heading h2{font-size:clamp(30px,3.2vw,43px)}
+.client-section-heading .eyebrow{margin-bottom:9px}
+.client-section-heading>p{max-width:440px;color:var(--muted);font-size:15px}
+.client-logo-grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.client-logo-grid li{display:grid;place-items:center;min-height:100px;padding:18px;background:white;border:1px solid var(--line);border-radius:16px}
+.client-logo-grid img{display:block;width:100%;height:61px;object-fit:contain}
+.footer-intro .photo-disclosure{font-size:12px;opacity:.8;margin-top:16px}
+@media(max-width:900px){.client-logo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.client-section-heading{display:block}.client-section-heading>p{margin-top:16px}}
+@media(max-width:480px){.client-logo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.client-section{padding-block:36px}.client-logo-grid li{min-height:88px}}
+.client-name-mark{font-family:var(--display);font-weight:750;letter-spacing:-.025em;text-align:center;font-size:clamp(18px,2vw,25px);color:#23533f}
