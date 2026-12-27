@@ -134,3 +134,34 @@ if (enquiryForm) {
     }
   });
 }
+
+// Browser-local sample optimiser. The distances below are fictional, in km;
+// all permutations are evaluated for a small, closed route, not a live AI system.
+const planner = document.querySelector('#planner-scenario');
+if (planner) {
+  const samples = {
+    inbound: {names:['Consolidation depot','Supplier A','Supplier B','Supplier C'], order:[3,1,2], distances:[[0,12,24,9],[12,0,11,16],[24,11,0,20],[9,16,20,0]], description:'Three supplier pickups followed by return to the consolidation depot.'},
+    distribution: {names:['Dispatch hub','Dealer A','Dealer B','Dealer C'], order:[2,1,3], distances:[[0,18,37,25],[18,0,21,12],[37,21,0,15],[25,12,15,0]], description:'Deliver three dealer shipments and return to the dispatch hub.'},
+    spares: {names:['Spares hub','Service A','Service B','Service C'], order:[2,3,1], distances:[[0,8,29,17],[8,0,24,10],[29,24,0,13],[17,10,13,0]], description:'Replenish three service centres and return to the spares hub.'}
+  };
+  const permutations = (stops) => stops.length===0 ? [[]] : stops.flatMap((stop,i)=>permutations(stops.filter((_,j)=>i!==j)).map(rest=>[stop,...rest]));
+  const length = (route,matrix) => [0,...route,0].slice(1).reduce((total,next,i)=>total+matrix[[0,...route,0][i]][next],0);
+  const routeText = (route,sample) => [0,...route,0].map(i=>sample.names[i]).join(' → ');
+  const displaySample = (optimise=false) => {
+    const sample=samples[planner.value];
+    if(!sample) return;
+    const original=length(sample.order,sample.distances);
+    document.querySelector('#planner-description').textContent=sample.description;
+    document.querySelector('#planner-original').textContent=routeText(sample.order,sample);
+    document.querySelector('#planner-original-distance').textContent=`${original} sample km`;
+    let best=sample.order;
+    if(optimise) for(const candidate of permutations(sample.order)) if(length(candidate,sample.distances)<length(best,sample.distances)) best=candidate;
+    const bestLength=length(best,sample.distances);
+    document.querySelector('#planner-optimised').textContent=optimise?routeText(best,sample):'Select Optimise sample trip to calculate a sequence.';
+    document.querySelector('#planner-optimised-distance').textContent=optimise?`${bestLength} sample km`:'—';
+    document.querySelector('#planner-result').textContent=optimise?`${original-bestLength} sample km shorter (${Math.round(100*(original-bestLength)/original)}% reduction in this fictional scenario). Actual transport performance depends on live distances, constraints and operational conditions.`:'Compare the route lengths to see the effect of sequencing.';
+  };
+  planner.addEventListener('change',()=>displaySample());
+  document.querySelector('#planner-run').addEventListener('click',()=>displaySample(true));
+  displaySample();
+}
