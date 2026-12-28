@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Group shipments into vehicle trips by capacity, order the stops and estimate distance, arrival times and freight. Runs in your browser.">
+  <meta name="theme-color" content="#062b2e">
+  <link rel="canonical" href="https://www.dronasupplychainsolutions.com/planner.html">
+  <link rel="icon" type="image/png" sizes="96x96" href="assets/drona-premium-mark.png">
+  <link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <title>Free trip planner | Drona TMS</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free trip planner | Drona TMS">
+  <meta property="og:description" content="Group shipments into vehicle trips by capacity, order the stops and estimate distance, arrival times and freight. Runs in your browser.">
+  <meta property="og:url" content="https://www.dronasupplychainsolutions.com/planner.html">
+  <meta property="og:image" content="https://www.dronasupplychainsolutions.com/assets/trip-planner.jpg">
+  <link rel="stylesheet" href="styles.css?v=tms-20261228b">
+  <script src="script.js?v=tms-20261228b" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Drona Supplychain Solutions Private Limited", "url": "https://www.dronasupplychainsolutions.com/", "logo": "https://www.dronasupplychainsolutions.com/assets/drona-premium-logo-web.png", "email": "info@dronasupplychainsolutions.com", "telephone": "+918777430172", "identifier": {"@type": "PropertyValue", "propertyID": "CIN", "value": "U52109DL2024PTC435943"}, "address": {"@type": "PostalAddress", "streetAddress": "House No. 3, 1st Floor, Gali No. 1, Nirankari Colony", "addressLocality": "North West Delhi", "addressRegion": "Delhi", "postalCode": "110009", "addressCountry": "IN"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Drona TMS trip planner","applicationCategory":"BusinessApplication","operatingSystem":"Web browser","url":"https://www.dronasupplychainsolutions.com/planner.html","description":"Browser-based planner that groups shipments into vehicle trips and orders the stops.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","name":"Drona Supplychain Solutions Private Limited"}}</script>
+  <script src="planner.js?v=tms-20261228b" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header wrap">
+    <a class="brand" href="index.html" aria-label="Drona Supplychain Solutions home"><img src="assets/drona-premium-logo-web.png" width="800" height="192" alt=""></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
+    <nav id="navigation" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="platform.html">Product</a>
+      <a href="planner.html" aria-current="page">Trip planner</a>
+      <a href="services.html">Logistics services</a>
+      <a href="about.html">Company</a>
+      <a class="button button-dark" href="contact.html">Contact us</a>
+    </nav>
+  </header>
+  <div class="contact-strip">
+    <div class="wrap">
+      <a href="mailto:info@dronasupplychainsolutions.com"><span>Email</span> info@dronasupplychainsolutions.com</a>
+      <a href="tel:+918777430172"><span>Call</span> +91 87774 30172</a>
+    </div>
+  </div>
+<main id="main">
+<section class="page-hero planner-hero"><div class="wrap"><p class="eyebrow">Drona TMS · Trip planner</p><h1>Turn a list of shipments into vehicle trips.</h1><p>Enter your depot, vehicle and shipments. The planner groups loads by capacity, orders the stops and estimates distance, arrival times and freight.</p></div></section>
+<section class="wrap planner-app" aria-label="Trip planner">
+<form id="planner-form" class="planner-panel">
+<h2>Depot and vehicle</h2>
+<div class="planner-fields"><div id="depot-slot"><label for="depot">Depot</label></div>
+<div><label for="capacity">Vehicle capacity (kg)</label><input id="capacity" name="capacity" type="number" min="100" max="60000" value="7000" required></div>
+<div><label for="stops">Most stops per trip</label><input id="stops" name="stops" type="number" min="1" max="20" value="5" required></div>
+<div><label for="rate">Freight rate (₹ per km)</label><input id="rate" name="rate" type="number" min="0" max="1000" step="0.5" value="28" required></div>
+<div><label for="start">Leaves depot at</label><input id="start" name="start" type="time" value="08:00" required></div>
+<div><label for="unload">Unloading per stop (min)</label><input id="unload" name="unload" type="number" min="0" max="600" value="40" required></div>
+<div><label for="speed">Average speed (km/h)</label><input id="speed" name="speed" type="number" min="5" max="90" value="35" required></div></div>
+<h2>Shipments</h2>
+<div class="tms-table-scroll"><table class="tms-table order-table"><thead><tr><th>No.</th><th>Deliver to</th><th>Weight (kg)</th><th><span class="visually-hidden">Remove</span></th></tr></thead><tbody id="order-rows"></tbody></table></div>
+<div class="actions"><button class="button button-outline" id="order-add" type="button">Add shipment</button><button class="button button-dark" type="submit">Plan trips</button></div>
+<noscript><p>The planner needs JavaScript to run in your browser.</p></noscript>
+</form>
+<div class="planner-panel planner-results"><div class="planner-results-head"><h2>Trip plan</h2><button class="button button-outline" id="plan-export" type="button" disabled>Download CSV</button></div><p id="planner-message" role="status"></p><div id="plan-output"></div></div>
+</section>
+<section class="wrap section-space about"><div><p class="eyebrow">Method</p><h2>How the plan is made.</h2></div><div class="about-copy"><p>The planner uses the Clarke-Wright savings method to decide which shipments share a vehicle, then a 2-opt search to shorten each route. It compares the result with loading vehicles in the order you typed the shipments. It is a deterministic optimiser, not an AI model.</p><p>Distances are estimates: straight-line distance between town centres, multiplied by 1.3 for roads. They do not include traffic, tolls or entry restrictions. The starting shipments and freight rate are sample values for you to replace.</p><p>Everything runs in this browser tab. Your entries are not sent to us or saved.</p></div></section>
+<section class="contact wrap"><p class="eyebrow">Need live distances and your own locations?</p><h2>Run a pilot with us.</h2><p>Pilots connect the planner to your sites, vehicles and rates.</p><a class="button button-dark" href="contact.html?service=platform">Request a pilot</a></section>
+</main>
+  <footer>
+    <div class="wrap footer-grid">
+      <div class="footer-intro"><a class="brand" href="index.html" aria-label="Drona Supplychain Solutions home"><img src="assets/drona-premium-logo-web.png" width="800" height="192" alt="" loading="lazy"></a><p>Drona TMS: transport management software for manufacturers, 3PLs and fleet operators in India.</p></div>
+      <div><h2>Product</h2><a href="platform.html">Drona TMS</a><a href="planner.html">Trip planner</a><a href="platform.html#modules">Module status</a><a href="platform.html#cloud">Cloud architecture</a><a href="platform.html#pricing">Pricing</a></div>
+      <div><h2>Company</h2><a href="about.html">About us</a><a href="services.html">Logistics services</a><a href="industries.html">Industries</a><a href="planning.html">Long-term plans</a><a href="contact.html">Contact us</a><a href="privacy.html">Privacy notice</a></div>
+      <section id="company-details"><h2>Contact &amp; company details</h2><p>Drona Supplychain Solutions Private Limited</p><a class="contact-email" href="mailto:info@dronasupplychainsolutions.com">info@dronasupplychainsolutions.com</a><a href="tel:+918777430172">+91 87774 30172</a><dl><dt>CIN</dt><dd>U52109DL2024PTC435943</dd></dl><a href="contact.html#registered-office">Registered office, Delhi</a></section>
+    </div>
+    <div class="wrap footer-bottom"><span>© <span id="year">2026</span> Drona Supplychain Solutions Private Limited</span><a href="#top">Back to top</a></div>
+  </footer>
+</body>
+</html>
